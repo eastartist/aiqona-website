@@ -1,0 +1,5 @@
+.claude/
+.netlify/
+netlify/
+netlify.toml
+public/assets/steam.json

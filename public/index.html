@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aiqona Productions | Independent game studio from Riyadh</title>
+<meta name="description" content="Aiqona Productions is an independent game studio based in Riyadh, Saudi Arabia, making original, fun and unexpected games for players around the world.">
+<meta property="og:title" content="Aiqona Productions">
+<meta property="og:description" content="Independent game studio from Riyadh, Saudi Arabia. Makers of Pizza Knight: Out To Deliver.">
+<meta property="og:image" content="https://aiqona.co/assets/logo-square.png">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Aiqona Productions logo">
+<meta property="og:url" content="https://aiqona.co/">
+<meta property="og:site_name" content="Aiqona Productions">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@Aiqona_">
+<link rel="canonical" href="https://aiqona.co/">
+<link rel="alternate" hreflang="en" href="https://aiqona.co/">
+<link rel="alternate" hreflang="ar" href="https://aiqona.co/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://aiqona.co/">
+<meta name="theme-color" content="#0b0a0a">
+<link rel="icon" href="assets/logo-square.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&family=Archivo:wght@400;500;700;800&family=Reem+Kufi:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body data-mood="action">
+
+<!-- boot screen -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-line">AIQONA_OS v1.0 // RIYADH</div>
+    <div class="boot-line" data-t="0">LOADING WORLDS<span class="boot-dots"></span></div>
+    <div class="boot-bar"><i></i></div>
+    <div class="boot-hint" data-t="1">PRESS ANY KEY</div>
+  </div>
+  <canvas id="boot-wipe"></canvas>
+</div>
+
+<div class="crt" aria-hidden="true"></div>
+<canvas id="cursor-trail" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="#top" class="nav-logo" aria-label="Aiqona Productions home"><img src="assets/logo-wide.png" alt="Aiqona Productions"></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#games" data-t="2">Games</a>
+    <a href="#news" data-t="newsNav">News</a>
+    <a href="#services" data-t="3">Services</a>
+    <a href="#studio" data-t="4">Studio</a>
+    <a href="#team" data-t="5">Team</a>
+    <a href="#press" data-t="6">Press</a>
+    <a href="#careers" data-t="7">Careers</a>
+    <a href="#contact" data-t="8">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="lang-toggle" type="button" lang="ar" aria-label="عرض الموقع بالعربية">عربي</button>
+    <button class="crt-toggle" type="button" aria-pressed="true" title="Toggle CRT scanlines">CRT</button>
+    <a class="btn btn-sm btn-solid" href="https://store.steampowered.com/app/4122640/" target="_blank" rel="noopener" data-t="9">Wishlist</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <p class="kicker" data-t="10">Independent game studio <span class="sep">//</span> Riyadh, Saudi Arabia</p>
+  <div class="hero-ui">
+    <h1 class="sr-only">Aiqona Productions</h1>
+    <p class="hero-line" data-t="11">Original games across every genre.<br>Action, horror, comedy and stories with weight.</p>
+
+    <div class="mood" role="radiogroup" aria-label="Pick a mood">
+      <span class="mood-label" data-t="12">SELECT MODE</span>
+      <button role="radio" aria-checked="true" data-mood="action" data-t="13"><b>01</b> Action</button>
+      <button role="radio" aria-checked="false" data-mood="horror" data-t="14"><b>02</b> Horror</button>
+      <button role="radio" aria-checked="false" data-mood="comedy" data-t="15"><b>03</b> Comedy</button>
+      <button role="radio" aria-checked="false" data-mood="story" data-t="16"><b>04</b> Story</button>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="https://store.steampowered.com/app/4122640/" target="_blank" rel="noopener" data-t="17">Wishlist on Steam</a>
+      <a class="btn" href="https://store.steampowered.com/app/4626900/" target="_blank" rel="noopener" data-t="18">Play the free demo</a>
+    </div>
+  </div>
+  <div class="hero-hint" aria-hidden="true" data-t="19">MOVE TO DISTURB <span class="sep">//</span> CLICK TO SHATTER</div>
+  <a href="#stats" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="stats reveal">
+  <div class="stat"><div class="stat-num" data-count="25500" data-suffix="+">0</div><div class="stat-label" data-t="20">Steam wishlists</div></div>
+  <div class="stat"><div class="stat-num" data-count="11000" data-suffix="+">0</div><div class="stat-label" data-t="21">Demo players</div></div>
+  <div class="stat"><div class="stat-num" data-count="93" data-suffix="%">0</div><div class="stat-label" data-t="22">Positive demo reviews</div></div>
+</section>
+
+<!-- PRESS STRIP -->
+<section class="press-strip" aria-label="Press coverage">
+  <div class="strip-label" data-t="23">AS SEEN ON</div>
+  <div class="marquee"><div class="marquee-track" id="press-track"></div></div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="section">
+  <div class="section-head reveal">
+    <span class="tag">// 01</span>
+    <h2 class="scramble" data-t="2">Games</h2>
+    <p class="section-sub" data-t="24">We don't stick to one genre. Each game gets the tone it deserves.</p>
+  </div>
+
+  <article class="game-feature reveal">
+    <div class="game-media">
+      <canvas class="mosaic" data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4122640/d2b042108791b7c73bd513c272ca30cc8863963a/header.jpg" data-alt="Pizza Knight: Out To Deliver key art" aria-label="Pizza Knight: Out To Deliver key art" role="img"></canvas>
+      <div class="media-badge" data-t="25">HOVER TO RENDER</div>
+    </div>
+    <div class="game-body">
+      <div class="game-tags"><span data-t="26">First-person</span><span data-t="27">Roguelite</span><span data-t="28">Driving shooter</span><span>PC / Steam</span></div>
+      <h3 class="game-title">Pizza Knight<small>Out To Deliver</small></h3>
+      <p class="game-pitch" data-t="29">Deliver pizzas. Fight monsters. Upgrade your scooter. A bankrupt knight takes a job as a delivery courier and rides a weaponized scooter through a twisted medieval world.</p>
+      <dl class="game-facts">
+        <div><dt data-t="30">Status</dt><dd data-t="31">In development. Free demo out now</dd></div>
+        <div><dt data-t="32">Release</dt><dd data-t="33">Coming 2027</dd></div>
+        <div><dt data-t="34">Languages</dt><dd data-t="35">English, Arabic</dd></div>
+        <div><dt data-t="36">Engine</dt><dd>Unity 6</dd></div>
+      </dl>
+      <div class="game-cta">
+        <a class="btn btn-solid" href="https://store.steampowered.com/app/4122640/" target="_blank" rel="noopener" data-t="17">Wishlist on Steam</a>
+        <a class="btn" href="https://store.steampowered.com/app/4626900/" target="_blank" rel="noopener" data-t="18">Play the free demo</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="gallery reveal">
+    <div class="shot"><canvas class="mosaic" data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4122640/040d9f28a0747ab92d72a90cc22d23d5d3db7fcf/ss_040d9f28a0747ab92d72a90cc22d23d5d3db7fcf.600x338.jpg" role="img" aria-label="Pizza Knight: Out To Deliver screenshot 1"></canvas></div>
+    <div class="shot"><canvas class="mosaic" data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4122640/fa0c2bdbe3d7e4ff5041e720699788a7972a5390/ss_fa0c2bdbe3d7e4ff5041e720699788a7972a5390.600x338.jpg" role="img" aria-label="Pizza Knight: Out To Deliver screenshot 2"></canvas></div>
+    <div class="shot"><canvas class="mosaic" data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4122640/cf78dc4b576d36bb27e7268d56a47ce330bf2094/ss_cf78dc4b576d36bb27e7268d56a47ce330bf2094.600x338.jpg" role="img" aria-label="Pizza Knight: Out To Deliver screenshot 3"></canvas></div>
+    <div class="shot"><canvas class="mosaic" data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4122640/e804ec249fbb6a86054ff58ed97b61e7186e9210/ss_e804ec249fbb6a86054ff58ed97b61e7186e9210.600x338.jpg" role="img" aria-label="Pizza Knight: Out To Deliver screenshot 4"></canvas></div>
+  </div>
+
+  <div class="steam-embed reveal">
+    <iframe src="https://store.steampowered.com/widget/4122640/" title="Pizza Knight: Out To Deliver on Steam" loading="lazy" width="646" height="190"></iframe>
+  </div>
+
+  <article class="game-teaser reveal">
+    <canvas class="static" aria-hidden="true"></canvas>
+    <div class="teaser-body">
+      <div class="teaser-flag" data-t="37">TRANSMISSION INCOMING</div>
+      <h3 class="game-title glitch" data-text="Slaughter Mates">Slaughter Mates</h3>
+      <p data-t="38">Online co-op horror comedy. Bring friends. Not all of them make it back.</p>
+      <div class="game-tags"><span data-t="39">Co-op</span><span data-t="40">Horror</span><span>PC / Steam</span><span data-t="41">Coming soon</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- NEWS (posts live in assets/news.js) -->
+<section id="news" class="section section-alt">
+  <div class="section-head reveal">
+    <span class="tag">// 02</span>
+    <h2 class="scramble" data-t="newsHead">News</h2>
+    <p class="section-sub" data-t="newsSub">Latest from the studio, straight from our X account.</p>
+  </div>
+  <div class="news-grid" id="news-grid"></div>
+  <div class="news-more reveal"><a class="btn" href="https://x.com/Aiqona_" target="_blank" rel="noopener" data-t="newsFollow">Follow us on X</a></div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="section-head reveal">
+    <span class="tag">// 03</span>
+    <h2 class="scramble" data-t="3">Services</h2>
+    <p class="section-sub" data-t="42">We also build for clients, using the same craft that goes into our games.</p>
+  </div>
+  <div class="services">
+    <div class="service reveal"><canvas class="px-icon" data-icon="pad"></canvas><h3 data-t="43">Gamified experiences</h3><p data-t="44">Interactive and educational experiences for events, venues and institutions, from VR to multi-screen installations.</p></div>
+    <div class="service reveal"><canvas class="px-icon" data-icon="cursor"></canvas><h3 data-t="45">UX development</h3><p data-t="46">Interfaces and user flows designed with a game developer's sense of feel and feedback.</p></div>
+    <div class="service reveal"><canvas class="px-icon" data-icon="frames"></canvas><h3 data-t="47">Animation</h3><p data-t="48">Character and motion work for games, products and campaigns.</p></div>
+    <div class="service reveal"><canvas class="px-icon" data-icon="camera"></canvas><h3 data-t="49">Commercial videos</h3><p data-t="50">Trailers and commercial video production, from concept to final cut.</p></div>
+  </div>
+
+  <article class="case reveal">
+    <div class="case-label" data-t="51">FEATURED PROJECT</div>
+    <div class="case-grid">
+      <div>
+        <h3 data-t="52">Gamified educational experience</h3>
+        <p data-t="53">Built for Riyadh Region Municipality and showcased at Riyadh Season. Visitors played in VR, or on a dual-screen setup: one touchscreen to interact, a second display for the crowd to watch.</p>
+      </div>
+      <dl class="case-facts">
+        <div><dt data-t="54">Client</dt><dd data-t="55">Riyadh Region Municipality</dd></div>
+        <div><dt data-t="56">Showcased</dt><dd data-t="57">Riyadh Season, Feb 2026</dd></div>
+        <div><dt data-t="58">Built with</dt><dd>Unity, C#</dd></div>
+        <div><dt data-t="59">Formats</dt><dd data-t="60">VR, dual-screen touch</dd></div>
+      </dl>
+    </div>
+  </article>
+</section>
+
+<!-- STUDIO -->
+<section id="studio" class="section section-alt">
+  <div class="section-head reveal">
+    <span class="tag">// 04</span>
+    <h2 class="scramble" data-t="4">Studio</h2>
+  </div>
+
+  <div class="about reveal">
+    <p class="about-lead" data-t="61">Aiqona Productions is an independent game studio based in Riyadh, Saudi Arabia. We make original games with bold ideas, built for players around the world.</p>
+    <div class="about-cols">
+      <p data-t="62">Our first title, Pizza Knight: Out To Deliver, is a first-person roguelite. Its free demo on Steam has been played by more than 11,000 players with 93% positive reviews, and the game has passed 25,000 wishlists ahead of launch.</p>
+      <p data-t="63">Aiqona is a PlayStation Partner. We are a four-person team covering game direction, art, design, production, programming and marketing, building in Unity 6.</p>
+    </div>
+    <blockquote class="mission" data-t="64"><span>MISSION</span>Grow Aiqona into a leading game studio from Saudi Arabia, making original games that players around the world love.</blockquote>
+  </div>
+
+  <h3 class="sub-head reveal" data-t="65">Our journey</h3>
+  <div class="timeline reveal">
+    <canvas class="runner" aria-hidden="true"></canvas>
+    <ol>
+      <li><time data-t="66">FEB 2026</time><p data-t="72">Gamified educational experience for Riyadh Region Municipality, showcased at Riyadh Season</p></li>
+      <li><time data-t="67">APR 2026</time><p data-t="73">Free demo of Pizza Knight launches on Steam</p></li>
+      <li><time data-t="68">AUG 2026</time><p data-t="74">Gamescom 2026: 27 meetings, 22 with publishers</p></li>
+      <li><time data-t="69">SEP 2026</time><p data-t="75">Monthly development builds begin</p></li>
+      <li><time data-t="70">OCT 2026</time><p data-t="76">Accepted as a PlayStation Partner</p></li>
+      <li class="now"><time data-t="71">NOW</time><p data-t="77">25,500+ wishlists and climbing</p></li>
+    </ol>
+  </div>
+
+  <h3 class="sub-head reveal" data-t="78">Partners</h3>
+  <div class="partners reveal">
+    <div class="partner" data-t="79">PlayStation Partners</div>
+    <div class="partner" data-t="55">Riyadh Region Municipality</div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section">
+  <div class="section-head reveal">
+    <span class="tag">// 05</span>
+    <h2 class="scramble" data-t="5">Team</h2>
+    <p class="section-sub" data-t="80">Four people, one studio. Small team, no wasted pixels.</p>
+  </div>
+  <div class="team">
+    <a class="member reveal" href="https://www.linkedin.com/in/almunaiee" target="_blank" rel="noopener">
+      <canvas class="avatar" data-seed="almunaiee" aria-hidden="true"></canvas>
+      <h3 data-t="81">Abdulrahman Almunaiee</h3>
+      <div class="role" data-t="82">CEO, Game Director &amp; Technical Artist</div>
+      <p data-t="83">Game developer with 9 years across programming, 3D, design and technical art. Leads negotiations with publishers and investors in the US, UK, Europe and Asia, with past deals exceeding SAR 23M.</p>
+      <span class="link" data-t="linkedin">LinkedIn &rarr;</span>
+    </a>
+    <a class="member reveal" href="https://www.linkedin.com/in/nahla-hafiz-13aa47199/" target="_blank" rel="noopener">
+      <canvas class="avatar" data-seed="nahla" aria-hidden="true"></canvas>
+      <h3 data-t="85">Nahla Hafiz</h3>
+      <div class="role" data-t="86">CMO &amp; Art Director</div>
+      <p data-t="87">Animator and artist with projects for Lexus, League of Legends, Manga Productions and Zain. Leads our marketing and PR, and secures our meetings with international publishers, including every one at Gamescom.</p>
+      <span class="link" data-t="linkedin">LinkedIn &rarr;</span>
+    </a>
+    <a class="member reveal" href="https://www.linkedin.com/in/bdoor-alolayan/" target="_blank" rel="noopener">
+      <canvas class="avatar" data-seed="bdoor" aria-hidden="true"></canvas>
+      <h3 data-t="88">Bdoor Alolayan</h3>
+      <div class="role" data-t="89">Game Designer &amp; Producer</div>
+      <p data-t="90">Strong Unity and C# skills, specializing in lighting, post-processing and VFX to deliver immersive visuals and responsive gameplay systems.</p>
+      <span class="link" data-t="linkedin">LinkedIn &rarr;</span>
+    </a>
+    <a class="member reveal" href="https://www.linkedin.com/in/basil-alrashedi-272860217/" target="_blank" rel="noopener">
+      <canvas class="avatar" data-seed="basil" aria-hidden="true"></canvas>
+      <h3 data-t="91">Basil Alrashedi</h3>
+      <div class="role" data-t="92">Game Programmer</div>
+      <p data-t="93">Software engineer and experienced gameplay programmer. Graduate of the Saudi Digital Academy Game Development Program.</p>
+      <span class="link" data-t="linkedin">LinkedIn &rarr;</span>
+    </a>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section id="press" class="section section-alt">
+  <div class="section-head reveal">
+    <span class="tag">// 06</span>
+    <h2 class="scramble" data-t="6">Press</h2>
+    <p class="section-sub" data-t="94">Logos, key art, screenshots, GIFs and the trailer, all in one place.</p>
+  </div>
+  <div class="press-grid">
+    <div class="factsheet reveal">
+      <h3 data-t="95">Fact sheet</h3>
+      <dl>
+        <div><dt data-t="4">Studio</dt><dd data-t="96">Aiqona Productions (أيقونة الإنتاج)</dd></div>
+        <div><dt data-t="97">Based in</dt><dd data-t="98">Riyadh, Saudi Arabia</dd></div>
+        <div><dt data-t="5">Team</dt><dd data-t="99">4-person team</dd></div>
+        <div><dt data-t="36">Engine</dt><dd>Unity 6</dd></div>
+        <div><dt data-t="78">Partners</dt><dd data-t="100">PlayStation Partner</dd></div>
+        <div><dt data-t="101">Current title</dt><dd>Pizza Knight: Out To Deliver (PC, Steam)</dd></div>
+        <div><dt data-t="102">Press contact</dt><dd><a href="mailto:hi@aiqona.co">hi@aiqona.co</a></dd></div>
+      </dl>
+    </div>
+    <div class="presskit reveal">
+      <canvas class="kit-art" aria-hidden="true"></canvas>
+      <h3 data-t="103">Press kit</h3>
+      <p data-t="104">Everything you need to cover our games: logos, key art, screenshots, GIFs and trailer.</p>
+      <a class="btn btn-solid" href="https://drive.google.com/drive/folders/12l7CkZuq__j5Una79NJwBT9oYaQOdHXm" target="_blank" rel="noopener" data-t="105">Download the press kit</a>
+    </div>
+  </div>
+
+  <div class="creators reveal">
+    <h3 class="sub-head" data-t="creatorsHead">Creators who covered it</h3>
+    <div class="creator-list">
+      <a class="creator" href="https://x.com/AbdallahBashan" target="_blank" rel="noopener"><span class="creator-name">Abdullah Reviews</span><span class="creator-handle">@AbdallahBashan</span><span class="creator-go" aria-hidden="true">&#8599;</span></a>
+      <a class="creator" href="https://x.com/IndieGameJoe" target="_blank" rel="noopener"><span class="creator-name">Indie Game Joe</span><span class="creator-handle">@IndieGameJoe</span><span class="creator-go" aria-hidden="true">&#8599;</span></a>
+      <a class="creator" href="https://x.com/clemmygames" target="_blank" rel="noopener"><span class="creator-name">Best Indie Games</span><span class="creator-handle">@clemmygames</span><span class="creator-go" aria-hidden="true">&#8599;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers" class="section">
+  <div class="careers reveal">
+    <span class="tag">// 07</span>
+    <h2 class="scramble" data-t="7">Careers</h2>
+    <p data-t="106">No open roles right now. If you make great games or great art, we still want to see your work.</p>
+    <a class="btn" href="mailto:hi@aiqona.co?subject=Portfolio" data-t="107">Send us your portfolio</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-alt">
+  <div class="section-head reveal">
+    <span class="tag">// 08</span>
+    <h2 class="scramble" data-t="8">Contact</h2>
+    <p class="section-sub" data-t="108">Publishers, investors, press, creators and clients: we read everything.</p>
+  </div>
+  <div class="contact-grid">
+    <form class="contact-form reveal" id="contact-form" novalidate>
+      <p class="hp" hidden><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+      <label><span data-t="109">Name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-t="110">Email</span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span data-t="111">Organisation</span><input name="org" autocomplete="organization"></label>
+      <label><span data-t="112">Enquiry type</span>
+        <select name="type">
+          <option value="Publishing" data-t="114">Publishing</option><option value="Investment" data-t="115">Investment</option><option value="Press" data-t="6">Press</option><option value="Content creator" data-t="116">Content creator</option><option value="Client project" data-t="117">Client project</option><option value="Careers" data-t="7">Careers</option><option value="Other" data-t="118">Other</option>
+        </select>
+      </label>
+      <label class="full"><span data-t="113">Message</span><textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-solid full" type="submit" data-t="119">Send message</button>
+      <p class="form-note full" aria-live="polite"></p>
+      <p class="form-privacy full" data-t="formPrivacy">We only use your details to reply to your message.</p>
+    </form>
+    <div class="contact-side reveal">
+      <div class="contact-block"><span data-t="120">BUSINESS</span><a href="mailto:almunaiee@aiqona.co">almunaiee@aiqona.co</a></div>
+      <div class="contact-block"><span data-t="121">GENERAL &amp; PRESS</span><a href="mailto:hi@aiqona.co">hi@aiqona.co</a></div>
+      <div class="socials">
+        <a href="https://discord.com/invite/XYM4nCkbuw" target="_blank" rel="noopener">Discord</a>
+        <a href="https://www.youtube.com/@aiqona" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://x.com/Aiqona_" target="_blank" rel="noopener">X</a>
+        <a href="https://www.instagram.com/aiqonaco/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@aiqona" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.linkedin.com/company/aiqona-productions" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <canvas id="footer-canvas" aria-hidden="true"></canvas>
+  <div class="footer-inner">
+    <img src="assets/logo-square.png" alt="Aiqona Productions" class="footer-logo">
+    <p data-t="122">Aiqona Productions is an independent game studio based in Riyadh, Saudi Arabia, making original, fun and unexpected games for players around the world.</p>
+    <div class="footer-meta">
+      <span data-t="123">&copy; 2026 Aiqona Productions</span>
+      <a href="#top" data-t="124">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/logo-data.js?v=5"></script>
+<script src="assets/i18n-ar.js?v=5"></script>
+<script src="assets/news.js?v=5"></script>
+<script src="main.js?v=5"></script>
+</body>
+</html>
