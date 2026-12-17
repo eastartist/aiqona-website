@@ -97,6 +97,8 @@ html[lang="ar"] .stat{font:600 13px/1.3 var(--f-body)}
 .stat b{font:400 22px/1 var(--f-pix);color:var(--yellow);direction:ltr}
 .ico{width:auto;height:22px;image-rendering:pixelated}
 .bar-gap{flex:1}
+#box-reset:disabled{opacity:.4;filter:grayscale(1);cursor:not-allowed;box-shadow:0 3px 0 var(--ink);transform:none;background:#fff}
+#box-reset:not(:disabled){background:var(--yellow)}
 #eat[hidden]{display:none}
 #eat{animation:nudge 1s steps(2) infinite}
 @keyframes nudge{50%{transform:translateY(-2px)}}

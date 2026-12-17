@@ -629,8 +629,17 @@
       $("#box-count").textContent = got.size + "/" + boxes.length;
       $("#eat-count").textContent = eaten;
       $("#eat").hidden = slice < 0;
+      const done = got.size >= boxes.length, rb = $("#box-reset");
+      rb.disabled = !done;
+      rb.title = done ? I18N.t("l.resetOpen", "Put the pizza boxes back to collect them again") : I18N.t("l.resetLocked", "Find every pizza box to unlock");
     }
     $("#eat").addEventListener("click", eat);
+    $("#box-reset").addEventListener("click", () => {
+      if (got.size < boxes.length) return;
+      got.clear(); try { localStorage.removeItem("aiq-l-boxes"); } catch (e) {}
+      updateStats(); SFX.take(); toast(I18N.t("l.t.reset", "The pizza boxes are back. Happy hunting!"));
+      $("#world").focus({ preventScroll: true });
+    });
     function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; toastT = 3; }
 
     // ---- moving ----

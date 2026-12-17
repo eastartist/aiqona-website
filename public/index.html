@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -66,6 +66,7 @@
     <div class="toast" id="toast" role="status" hidden></div>
   </div>
   <div class="game-bar">
+    <button type="button" class="btn btn-sm" id="box-reset" disabled title="Find every pizza box to unlock" data-t="l.reset">Reset</button>
     <p class="stat"><canvas class="ico" data-ico="box" width="14" height="13" aria-hidden="true"></canvas><span data-t="l.boxes">Pizza boxes</span> <b id="box-count">0/0</b></p>
     <p class="stat"><canvas class="ico" data-ico="slice" width="9" height="9" aria-hidden="true"></canvas><span data-t="l.eaten">Slices eaten</span> <b id="eat-count">0</b></p>
     <button type="button" class="btn btn-sm btn-glow" id="eat" hidden data-t="l.eat">Eat slice</button>
@@ -348,7 +349,7 @@
 <script src="assets/logo-data.js?v=7"></script>
 <script src="assets/i18n-ar.js?v=7"></script>
 <script src="assets/news.js?v=7"></script>
-<script src="assets/i18n-ar-site.js?v=2"></script>
-<script src="main.js?v=11"></script>
+<script src="assets/i18n-ar-site.js?v=3"></script>
+<script src="main.js?v=12"></script>
 </body>
 </html>
