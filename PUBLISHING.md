@@ -14,7 +14,7 @@ whenever a file changes.
 | `scripts/update-steam.mjs` | Fetches the current key art and screenshots from your Steam page. |
 | `.github/workflows/publish.yml` | Publishes the site on every change, and every day at 06:00 Riyadh time to pick up new Steam images. |
 
-`netlify/`, `netlify.toml` and `.claude/` are leftovers from Netlify and previewing; they are not uploaded.
+`.claude/` is only used for previewing and is not uploaded.
 
 ## Updating the site
 
