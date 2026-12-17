@@ -421,7 +421,7 @@
   // ---- sound: every effect and the music are made live with Web Audio, no audio files ----
   const SFX = (() => {
     let ac = null, master, fx, mus, noiseBuf, musicOn = false, fxOn = true, timer = 0, nextT = 0, stepI = 0;
-    try { fxOn = localStorage.getItem("aiq-l-sound") !== "off"; musicOn = localStorage.getItem("aiq-l-music") === "on"; } catch (e) {}
+    try { fxOn = localStorage.getItem("aiq-l-sound") !== "off"; musicOn = localStorage.getItem("aiq-l-music") !== "off"; } catch (e) {}
     function boot() {
       if (ac) { if (ac.state === "suspended" && !document.hidden) ac.resume(); return ac; }
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
