@@ -32,6 +32,8 @@ jobs:
       - name: Get the latest images from Steam
         run: node scripts/update-steam.mjs
         continue-on-error: true # if Steam is down, publish with the images already in the page
+      - name: Build the play page for posts on X from the main page
+        run: node scripts/make-play.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

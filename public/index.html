@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -58,12 +58,15 @@
     <p class="room-name"><span data-t="l.youAre">You are in the</span> <b id="room-name">Lobby</b></p>
     <nav class="minimap" id="minimap" aria-label="Studio map"></nav>
     <button type="button" class="btn btn-sm" id="to-classic" data-t="l.classic">Classic view</button>
+    <a class="btn btn-sm btn-glow embed-only" href="https://store.steampowered.com/app/4122640/" target="_blank" rel="noopener" data-t="9">Wishlist</a>
+    <a class="btn btn-sm embed-only" href="https://aiqona.co/" target="_blank" rel="noopener">aiqona.co <i aria-hidden="true">&#8599;</i></a>
   </div>
   <div class="stage" id="stage">
     <canvas id="world" tabindex="0" aria-label="The Aiqona studio as a small pixel-art game. Walk around and open things to read about the studio."></canvas>
     <div class="labels" id="labels"></div>
     <div class="fade" id="fade" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" hidden></div>
+    <button type="button" class="play-start embed-only" id="play-start"><b data-t="l.play">Tap to play</b><span data-t="l.playSub">Walk around the Aiqona studio</span></button>
   </div>
   <div class="game-bar">
     <button type="button" class="btn btn-sm" id="box-reset" disabled title="Find every pizza box to unlock" data-t="l.reset">Reset</button>
@@ -363,7 +366,7 @@
 <script src="assets/logo-data.js?v=7"></script>
 <script src="assets/i18n-ar.js?v=7"></script>
 <script src="assets/news.js?v=7"></script>
-<script src="assets/i18n-ar-site.js?v=4"></script>
-<script src="main.js?v=14"></script>
+<script src="assets/i18n-ar-site.js?v=5"></script>
+<script src="main.js?v=15"></script>
 </body>
 </html>

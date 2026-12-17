@@ -41,8 +41,10 @@
   const SS = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4122640/";
   let SHOTS = ["040d9f28a0747ab92d72a90cc22d23d5d3db7fcf", "fa0c2bdbe3d7e4ff5041e720699788a7972a5390", "cf78dc4b576d36bb27e7268d56a47ce330bf2094", "e804ec249fbb6a86054ff58ed97b61e7186e9210", "e2aa45d6688ec5d170eb13f77b6adafeb7a8c379"]
     .map((h) => ({ thumb: `${SS}${h}/ss_${h}.600x338.jpg`, full: `${SS}${h}/ss_${h}.1920x1080.jpg` }));
+  // the /play/ page (for posts on X) loads this same script from one folder down
+  const ROOT = document.documentElement.dataset.root || "", EMBED = document.documentElement.classList.contains("embed");
   let HEADER = null;
-  fetch("assets/steam.json?d=" + new Date().toISOString().slice(0, 10))
+  fetch(ROOT + "assets/steam.json?d=" + new Date().toISOString().slice(0, 10))
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => { if (d && d.screenshots && d.screenshots.length) SHOTS = d.screenshots; if (d && d.header) HEADER = d.header; })
     .catch(() => {})
@@ -108,7 +110,7 @@
       const el = document.createElement("div"); el.className = "logo"; el.title = o.name;
       if (copy) el.setAttribute("aria-hidden", "true");
       const cv = document.createElement("canvas"); if (!copy) { cv.setAttribute("role", "img"); cv.setAttribute("aria-label", o.name); } el.appendChild(cv);
-      const img = new Image(); img.src = "assets/press/" + o.logo;
+      const img = new Image(); img.src = ROOT + "assets/press/" + o.logo;
       img.onload = () => {
         const w = Math.round(H * img.naturalWidth / img.naturalHeight);
         cv.width = w * DPR; cv.height = H * DPR; cv.style.width = w + "px";
@@ -813,7 +815,7 @@
   function setView(classic) {
     if (dlg.open) dlg.close();
     document.documentElement.classList.toggle("is-classic", classic);
-    try { localStorage.setItem("aiq-l-view", classic ? "classic" : "game"); } catch (e) {}
+    if (!EMBED) try { localStorage.setItem("aiq-l-view", classic ? "classic" : "game"); } catch (e) {}
     classic ? SFX.stopMusic() : SFX.musicOn && SFX.startMusic();
     if (!classic) { game.fit(); scrollTo(0, 0); $("#world").focus({ preventScroll: true }); }
   }
@@ -898,8 +900,11 @@
   })();
 
   let game;
-  try { if (localStorage.getItem("aiq-l-view") === "classic") document.documentElement.classList.add("is-classic"); } catch (e) {}
+  try { if (!EMBED && localStorage.getItem("aiq-l-view") === "classic") document.documentElement.classList.add("is-classic"); } catch (e) {}
   game = Game();
-  if (gameOn()) setTimeout(intro, 300);
+  if (EMBED) {
+    // inside a post on X: no welcome card, just a big "tap to play" over the studio
+    $("#play-start").addEventListener("click", (e) => { e.currentTarget.remove(); $("#world").focus({ preventScroll: true }); });
+  } else if (gameOn()) setTimeout(intro, 300);
 
 })();
