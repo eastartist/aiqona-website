@@ -613,8 +613,17 @@
       const b = boxes.find((b) => b.r === room.id && b.x === P.cx && b.y === P.cy && !got.has(b.id)); if (!b) return;
       got.add(b.id); try { localStorage.setItem("aiq-l-boxes", JSON.stringify([...got])); } catch (e) {}
       burst(b.x * TS + 8, b.y * TS + 6, [C.yellow, "#FFFFFF", C.red], 12); updateStats();
-      if (got.size >= boxes.length) { SFX.all(); toast(I18N.t("l.t.all", "You found every pizza box. A true Pizza Knight!")); }
+      if (got.size >= boxes.length) { SFX.all(); setTimeout(reward, 900); }
       else { SFX.collect(); toast(I18N.t("l.t.box", "Pizza box found! {n}/{t}").replace("{n}", got.size).replace("{t}", boxes.length)); }
+    }
+    // every box found: a little trophy of boxes and an invitation to wishlist
+    function reward() {
+      const el = $("#reward"), x = $("#reward-art").getContext("2d"), f = $("iframe", el);
+      x.clearRect(0, 0, 96, 48);
+      [[18, 34], [30, 34], [42, 34], [24, 25], [36, 25], [30, 16]].forEach(([bx, by]) => drawBox(x, bx, by));
+      drawChar(x, 62, 30, "down", 0, LOOKS.knight); drawSlice(x, 74, 36, 0);
+      if (!f.src) f.src = f.dataset.src;
+      el.hidden = false; openPanel(el, I18N.t("l.win.title", "A true Pizza Knight!"));
     }
     function updateStats() {
       $("#box-count").textContent = got.size + "/" + boxes.length;
@@ -746,7 +755,7 @@
     if (!dlg.open) { dlg.showModal(); SFX.open(); } body.scrollTop = 0;
   }
   function closeShown() { if (shown && holder) { holder.parentNode.insertBefore(shown, holder); holder.remove(); } shown = holder = null; }
-  dlg.addEventListener("close", () => { SFX.close(); closeShown(); $("#world").focus({ preventScroll: true }); });
+  dlg.addEventListener("close", () => { SFX.close(); closeShown(); $("#reward").hidden = true; $("#world").focus({ preventScroll: true }); });
   $("#panel-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   function intro() { openPanel($(".hero-copy"), I18N.t("l.welcome", "Welcome to Aiqona"), true); }

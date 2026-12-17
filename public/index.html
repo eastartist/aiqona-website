@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -322,6 +322,17 @@
   </form>
 </section>
 
+<!-- shown in the game once every pizza box is found -->
+<div class="reward" id="reward" hidden>
+  <canvas class="reward-art" id="reward-art" width="96" height="48" aria-hidden="true"></canvas>
+  <p class="reward-lead" data-t="l.win.lead">You found all 18 pizza boxes!</p>
+  <p class="reward-text" data-t="l.win.text">Since you like pizza that much... how about you wishlist the game!</p>
+  <div class="steam-widget"><iframe data-src="https://store.steampowered.com/widget/4122640/" title="Pizza Knight: Out To Deliver on Steam" width="646" height="190"></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-glow btn-lg" href="https://store.steampowered.com/app/4122640/" target="_blank" rel="noopener" data-t="17">Wishlist on Steam</a>
+    <a class="btn btn-ghost btn-lg" href="https://store.steampowered.com/app/4626900/" target="_blank" rel="noopener" data-t="18">Play the free demo</a>
+  </div>
+</div>
 </main>
 
 <footer class="foot">
@@ -337,7 +348,7 @@
 <script src="assets/logo-data.js?v=7"></script>
 <script src="assets/i18n-ar.js?v=7"></script>
 <script src="assets/news.js?v=7"></script>
-<script src="assets/i18n-ar-site.js?v=1"></script>
-<script src="main.js?v=10"></script>
+<script src="assets/i18n-ar-site.js?v=2"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>
