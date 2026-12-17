@@ -129,6 +129,17 @@ html[lang="ar"] .panel-head h2{font:800 22px/1.3 var(--f-head)}
 .panel-body .member{max-width:560px}
 .panel-body .hero-copy h1{font-size:clamp(40px,6cqi,68px)}
 
+/* screenshot viewer */
+.lightbox{margin:auto;padding:0;border:0;background:transparent;max-width:96vw;max-height:96svh;overflow:visible}
+.lightbox::backdrop{background:rgba(8,10,26,.85)}
+.lb-frame{display:flex;flex-direction:column;background:var(--night);border:4px solid #000;box-shadow:0 0 0 3px #4A518F,10px 10px 0 rgba(0,0,0,.5)}
+.lightbox[open] .lb-frame{animation:lb-in .16s steps(4)}
+@keyframes lb-in{from{transform:scale(.9);opacity:0}}
+#lb-img{display:block;width:auto;height:auto;max-width:min(1280px,calc(96vw - 8px));max-height:calc(96svh - 70px);object-fit:contain;background:#000}
+.lb-bar{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.lb-count{font:400 22px/1 var(--f-pix);color:var(--yellow);direction:ltr;min-width:4ch;text-align:center}
+@media (prefers-reduced-motion:reduce){ .lightbox[open] .lb-frame{animation:none} }
+.shots a{cursor:zoom-in}
 /* the reward for finding every pizza box */
 .reward[hidden]{display:none}
 .reward{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}

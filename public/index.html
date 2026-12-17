@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -85,6 +85,20 @@
     <button type="button" class="btn btn-glow btn-lg" id="start" data-t="l.start">Start exploring</button>
     <button type="button" class="btn btn-ghost" id="start-classic" data-t="l.classicLong">I'd rather read the classic page</button>
   </footer>
+</dialog>
+
+<!-- screenshot viewer -->
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <figure class="lb-frame">
+    <img id="lb-img" alt="">
+    <figcaption class="lb-bar">
+      <button type="button" class="btn btn-sm" id="lb-prev" data-t="l.lb.prev">Previous</button>
+      <span class="lb-count" id="lb-count">1 / 5</span>
+      <button type="button" class="btn btn-sm" id="lb-next" data-t="l.lb.next">Next</button>
+      <span class="bar-gap"></span>
+      <button type="button" class="btn btn-sm btn-glow" id="lb-close" data-t="l.close">Close</button>
+    </figcaption>
+  </figure>
 </dialog>
 
 <main id="top">
@@ -349,7 +363,7 @@
 <script src="assets/logo-data.js?v=7"></script>
 <script src="assets/i18n-ar.js?v=7"></script>
 <script src="assets/news.js?v=7"></script>
-<script src="assets/i18n-ar-site.js?v=3"></script>
-<script src="main.js?v=12"></script>
+<script src="assets/i18n-ar-site.js?v=4"></script>
+<script src="main.js?v=14"></script>
 </body>
 </html>
