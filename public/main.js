@@ -770,10 +770,11 @@
       requestAnimationFrame(loop);
     }
     function fit() {
-      const r = stage.parentElement.getBoundingClientRect(), hud = $(".game-hud").offsetHeight + $(".game-bar").offsetHeight + $(".game-hint").offsetHeight + 46;
+      const r = stage.parentElement.getBoundingClientRect(), hud = $(".game-hud").offsetHeight + $(".game-bar").offsetHeight + $(".game-hint").offsetHeight + (EMBED ? 34 : 46);
       const availW = Math.min(r.width - 16, 1400), availH = innerHeight - $(".top").offsetHeight - hud;
       let s = Math.min(availW / GW, availH / GH); if (s >= 2) s = Math.floor(s);
-      s = Math.max(s, Math.min(1, availW / GW));
+      // inside a post the frame is short: always fit the whole studio, however small
+      if (!EMBED) s = Math.max(s, Math.min(1, availW / GW));
       stage.style.width = Math.floor(GW * s) + "px"; stage.style.height = Math.floor(GH * s) + "px"; $("#game").style.setProperty("--sw", Math.floor(GW * s) + "px");
     }
     addEventListener("resize", fit);

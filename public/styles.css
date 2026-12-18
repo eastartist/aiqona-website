@@ -133,10 +133,23 @@ html[lang="ar"] .panel-head h2{font:800 22px/1.3 var(--f-head)}
 .embed-only{display:none}
 html.embed .embed-only{display:inline-flex}
 html.embed .top,html.embed .skip,html.embed #to-classic,html.embed #start-classic,html.embed .to-game,html.embed .game-hint,html.embed .minimap{display:none}
-html.embed .quest{min-height:100svh;padding:6px 8px;gap:6px;justify-content:center}
+html.embed body{overflow:hidden}
+html.embed .quest{min-height:0;height:100svh;padding:6px 8px;gap:6px;justify-content:center}
+html.embed .game-hud,html.embed .game-bar{width:100%;flex-wrap:nowrap}
 html.embed .game-hud{gap:6px}
-html.embed .room-name{margin-inline-end:auto;font-size:20px;width:auto}
+html.embed .room-name{margin-inline-end:auto;font-size:20px;width:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.embed .game-hud .btn,html.embed .game-bar .btn{flex:none}
+@media (max-width:520px),(max-height:360px){
+  html.embed .room-name [data-t="l.youAre"]{display:none}
+  html.embed .room-name{font-size:17px}
+  html.embed .game-hud .btn,html.embed .game-bar .btn{font-size:15px;padding:3px 8px 5px;box-shadow:0 2px 0 var(--ink)}
+  html.embed .stat{font-size:15px}
+  html.embed .stat img,html.embed .stat svg,html.embed .stat canvas{width:16px;height:auto}
+  html.embed .play-start b{font-size:28px;padding:6px 16px 9px}
+  html.embed .play-start span{font-size:15px}
+}
 html.embed .stat>span{display:none}
+html.embed .game-bar{flex-wrap:nowrap}
 html.embed .bar-gap{flex:1 1 0}
 html.embed .game-bar{gap:4px 12px}
 html.embed .stat{font-size:18px}
